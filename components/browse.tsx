@@ -24,7 +24,7 @@ export function Browse({
 
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-5 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8 lg:px-6">
-      <aside className="lg:sticky lg:top-5 lg:max-h-[calc(100dvh-2.5rem)] lg:self-start lg:overflow-y-auto lg:p-1">
+      <aside className="lg:sticky lg:top-5 lg:max-h-[calc(100dvh-2.5rem)] lg:self-start lg:overflow-y-auto lg:[scrollbar-color:var(--color-border)_transparent] lg:[scrollbar-width:thin] lg:p-1">
         <div className="flex items-center justify-between gap-4 lg:block">
           <Logo />
           <Button asChild size="lg" className="lg:mt-5 lg:w-full">
