@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Suspense, type ReactNode } from "react"
 import { PlusIcon, SearchIcon } from "lucide-react"
+import { CategoryList } from "@/components/category-list"
 import { GridSkeleton, ListingGrid } from "@/components/listing-grid"
 import { Logo } from "@/components/logo"
 import { Notice } from "@/components/notice"
@@ -37,7 +38,7 @@ export function Browse({
 
         <nav aria-label="Categories" className="mt-5 lg:mt-7">
           <h2 className="mb-2 hidden text-lg font-bold lg:block">Categories</h2>
-          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:block lg:px-0">
+          <CategoryList current={path}>
             <CategoryTab href="/" active={!category} search={search}>
               All listings
             </CategoryTab>
@@ -51,7 +52,7 @@ export function Browse({
                 {name}
               </CategoryTab>
             ))}
-          </ul>
+          </CategoryList>
         </nav>
       </aside>
 
