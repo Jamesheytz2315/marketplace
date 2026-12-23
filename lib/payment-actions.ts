@@ -37,11 +37,15 @@ export async function connectStripe(
     const account = await findOrCreateAccount(email)
     if (await syncAccount(account)) return { connected: true }
     const origin = await siteOrigin()
-    const link = await paymentClients().stripe.accountLinks.create({
+    const link = await paymentClients().stripe.v2.core.accountLinks.create({
       account,
-      type: "account_onboarding",
-      refresh_url: `${origin}/connect?expired=1`,
-      return_url: `${origin}/connect/return?account=${account}`,
+      use_case: {
+        type: "account_onboarding",
+        account_onboarding: {
+          refresh_url: `${origin}/connect?expired=1`,
+          return_url: `${origin}/connect/return?account=${account}`,
+        },
+      },
     })
     url = link.url
   } catch (error) {

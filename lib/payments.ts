@@ -30,9 +30,18 @@ export async function findOrCreateAccount(email: string): Promise<string> {
   const existing = await findAccount(seller)
   if (existing) return existing
 
-  const account = await stripe.accounts.create({
-    type: "standard",
-    email: seller,
+  // The seller has a full Stripe account of their own: they pay Stripe's card
+  // fee, and Stripe, not the marketplace, covers any losses.
+  const account = await stripe.v2.core.accounts.create({
+    contact_email: seller,
+    identity: { country: "US" },
+    dashboard: "full",
+    configuration: {
+      merchant: { capabilities: { card_payments: { requested: true } } },
+    },
+    defaults: {
+      responsibilities: { fees_collector: "stripe", losses_collector: "stripe" },
+    },
   })
   // If two requests arrive together, the first one saved wins.
   const { error } = await admin
