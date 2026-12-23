@@ -8,11 +8,14 @@ export default async function CreateItemPage({
   searchParams,
 }: PageProps<"/create/item">) {
   const { category, multiple } = await searchParams
+  const initialCategory =
+    findCategory(typeof category === "string" ? category : null)?.slug ?? ""
+
   return (
     <CreateForm
-      initialCategory={
-        findCategory(typeof category === "string" ? category : null)?.slug ?? ""
-      }
+      // Starts a fresh form when the listing type changes.
+      key={`${initialCategory}:${multiple}`}
+      initialCategory={initialCategory}
       multiple={multiple === "1"}
     />
   )
