@@ -48,7 +48,7 @@ In your Stripe sandbox, turn on Connect. Then add a webhook endpoint for **conne
 
 ## How payments work
 
-1. The seller enters their email on `/connect`. The server creates a Standard Stripe account, saves its ID in `sellers` and sends them to Stripe's sign-up.
+1. The seller enters their email on `/connect`. The server creates a US Stripe account for them (Accounts v2, full dashboard), saves its ID in `sellers` and sends them to Stripe's sign-up.
 2. Buy Now creates a Checkout page on the seller's account (a direct charge) with a 10% application fee. The price is read from the database, never from the browser.
 3. Stripe calls the webhook. It checks the signature, the seller, the amount and the fee, then saves the order and marks the listing as sold in one database step.
 4. If two buyers pay for the same item, the second is refunded in full.
