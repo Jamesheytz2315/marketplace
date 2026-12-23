@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Marketplace
 
-## Getting Started
+A Facebook-style marketplace. Post an item with a photo, browse by category, search, and message the seller. No login needed.
 
-First, run the development server:
+Built with Next.js 16, React 19, Supabase, Tailwind CSS and shadcn/ui.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Create a listing** with a photo, title, price, category, email, location and description, and see a live preview as you type
+- **Browse** all listings in a responsive grid, or pick one of 19 categories
+- **Search** by keyword in titles and descriptions, across everything or inside one category
+- **Listing page** with the photo, full details and the seller's email
+- **Message Seller** saves the buyer's email and message in Supabase
+- **Your listings** shows what you posted from this browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Sellers are not emailed when a message arrives. Messages are saved in the `messages` table.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Path | What it shows |
+| --- | --- |
+| `/` | All listings, newest first (`?q=` searches) |
+| `/category/[slug]` | One category |
+| `/item/[id]` | One listing, with the message form |
+| `/create` | Choose a listing type |
+| `/create/item` | The listing form and preview |
+| `/your-listings` | Listings created in this browser |
+| `/seller-help` | Tips for sellers |
 
-To learn more about Next.js, take a look at the following resources:
+## Run it locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor. It creates both tables, the photo bucket and the access rules.
+2. Copy `.env.example` to `.env.local` and fill in your project URL and public key.
+3. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy
 
-## Deploy on Vercel
+Import the repository on Vercel and add the same two environment variables:
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Security
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The Supabase key in the browser is meant to be public, so the database decides what a visitor can do:
+
+- Visitors can read and add listings. They can add messages but never read them, so buyers' emails and messages stay private.
+- Nobody can edit or delete listings, messages or photos through the site.
+- A message's `seller_email` is filled in from the listing by the database, so it can't be faked.
+- Photos are redrawn as JPEGs before upload, which keeps pages fast and removes hidden details such as GPS position.
+- Lengths, prices, categories and email formats are checked in the form and again in the database.
