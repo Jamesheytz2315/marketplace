@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { formatPrice, type ListingCard } from "@/lib/listings"
 import { photoUrl } from "@/lib/photos"
+import { cn } from "@/lib/utils"
 
 export const GRID =
   "grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 xl:grid-cols-5"
@@ -12,13 +13,23 @@ export function ListingGrid({ listings }: { listings: ListingCard[] }) {
         <li key={listing.id} className="min-w-0">
           <Link href={`/item/${listing.id}`} className="group block rounded-xl">
             {/* Photos are already shrunk before upload, so no next/image. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photoUrl(listing.image_path)}
-              alt=""
-              loading="lazy"
-              className="aspect-square w-full rounded-xl bg-muted object-cover transition-opacity group-hover:opacity-90"
-            />
+            <span className="relative block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photoUrl(listing.image_path)}
+                alt=""
+                loading="lazy"
+                className={cn(
+                  "aspect-square w-full rounded-xl bg-muted object-cover transition-opacity group-hover:opacity-90",
+                  listing.sold_at && "opacity-60"
+                )}
+              />
+              {listing.sold_at && (
+                <span className="absolute top-2 left-2 rounded-md bg-foreground px-2.5 py-1 text-sm font-semibold text-white">
+                  Sold
+                </span>
+              )}
+            </span>
             <p className="mt-2 text-lg leading-tight font-bold">
               {formatPrice(listing.price)}
             </p>
@@ -28,6 +39,11 @@ export function ListingGrid({ listings }: { listings: ListingCard[] }) {
             <p className="truncate text-sm text-muted-foreground">
               {listing.location}
             </p>
+            {listing.can_buy && (
+              <p className="mt-1.5 inline-block rounded-md bg-accent px-2 py-0.5 text-sm font-semibold text-accent-foreground">
+                Buy Now
+              </p>
+            )}
           </Link>
         </li>
       ))}

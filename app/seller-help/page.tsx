@@ -17,6 +17,10 @@ const TOPICS = [
     text: "Messages are stored privately with your listing. Buyers can also use the email on your listing to write to you directly.",
   },
   {
+    title: "Get paid online",
+    text: "Open Get paid with Stripe and enter the email on your listings. When Stripe has your details, your listings get a Buy Now button. A listing is marked as sold when someone pays.",
+  },
+  {
     title: "Stay safe",
     text: "Meet in a busy public place, and don't share passwords or bank details with a buyer.",
   },

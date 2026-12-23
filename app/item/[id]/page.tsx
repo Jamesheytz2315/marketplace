@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { cache } from "react"
+import { BuyNow } from "@/components/buy-now"
 import { ListingDetails } from "@/components/listing-details"
 import { Logo } from "@/components/logo"
 import { MessageSeller } from "@/components/message-seller"
-import { fetchListing, formatPrice, timeAgo } from "@/lib/listings"
+import { fetchListing, formatPrice, timeAgo, type Listing } from "@/lib/listings"
 import { photoUrl } from "@/lib/photos"
 
 const getListing = cache(fetchListing)
@@ -53,9 +55,40 @@ export default async function ItemPage({ params }: PageProps<"/item/[id]">) {
             </a>
           }
         >
-          <MessageSeller listingId={listing.id} />
+          <Purchase listing={listing} />
         </ListingDetails>
       </main>
     </div>
+  )
+}
+
+function Purchase({ listing }: { listing: Listing }) {
+  if (listing.sold_at)
+    return (
+      <div className="rounded-lg bg-muted p-4 text-sm">
+        <p className="text-lg font-bold">Sold</p>
+        <p className="mt-1">This item has been bought.</p>
+      </div>
+    )
+  return (
+    <>
+      {listing.can_buy ? (
+        <BuyNow listingId={listing.id} price={formatPrice(listing.price)} />
+      ) : (
+        listing.price > 0 && (
+          <p className="rounded-lg bg-muted p-4 text-sm">
+            This seller doesn&apos;t take online payments yet, so message them
+            instead. Is this yours?{" "}
+            <Link
+              href="/connect"
+              className="font-medium text-primary-strong underline"
+            >
+              Connect with Stripe
+            </Link>
+          </p>
+        )
+      )}
+      <MessageSeller listingId={listing.id} />
+    </>
   )
 }

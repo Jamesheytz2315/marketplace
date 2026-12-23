@@ -10,14 +10,20 @@ export type Listing = {
   location: string
   image_path: string
   created_at: string
+  sold_at: string | null
+  /** The seller takes payments and the item is still for sale. */
+  can_buy: boolean
 }
 
 export type ListingCard = Pick<
   Listing,
-  "id" | "title" | "price" | "location" | "image_path"
+  "id" | "title" | "price" | "location" | "image_path" | "sold_at" | "can_buy"
 >
 
-export type NewListing = Omit<Listing, "id" | "created_at">
+export type NewListing = Omit<
+  Listing,
+  "id" | "created_at" | "sold_at" | "can_buy"
+>
 
 /** The database enforces the same limits. */
 export const LIMITS = {
@@ -30,7 +36,8 @@ export const LIMITS = {
 }
 export const DEFAULT_LOCATION = "Palo Alto, CA"
 
-const CARD_COLUMNS = "id, title, price, location, image_path"
+const CARD_COLUMNS = 
+  "id, title, price, location, image_path, sold_at, can_buy"
 const COLUMNS = `${CARD_COLUMNS}, description, category, seller_email, created_at`
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 

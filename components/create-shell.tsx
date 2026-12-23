@@ -1,12 +1,13 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { CircleHelpIcon, TagIcon, TagsIcon, XIcon } from "lucide-react"
+import { CircleHelpIcon, CreditCardIcon, TagIcon, TagsIcon, XIcon } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { cn } from "@/lib/utils"
 
 const LINKS = [
   { href: "/create", label: "Choose listing type", icon: TagIcon },
   { href: "/your-listings", label: "Your listings", icon: TagsIcon },
+  { href: "/connect", label: "Get paid with Stripe", icon: CreditCardIcon },
   { href: "/seller-help", label: "Seller help", icon: CircleHelpIcon },
 ]
 
